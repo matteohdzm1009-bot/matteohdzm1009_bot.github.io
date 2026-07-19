@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres salir conmigo?</title>
+    <style>
+        /* --- DISEÑO PRINCIPAL (CSS) --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffeef2; /* Un fondo rosa pastel muy sutil */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Evita que aparezcan barras de scroll si el botón huye lejos */
+            text-align: center;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .contenedor-botones {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            width: 300px;
+            height: 100px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Estilo general para ambos botones */
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        /* Botón SÍ: Verde y acogedor */
+        #btnSi {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1); /* Se agranda un poquito al pasar el mouse */
+            background-color: #43a047;
+        }
+
+        /* Botón NO: El tramposo. Usamos position absolute para moverlo libremente */
+        #btnNo {
+            background-color: #e53935;
+            color: white;
+            position: absolute; /* Crucial para que JS cambie su top y left */
+            right: 20px; /* Posición inicial */
+            z-index: 10;
+        }
+
+        /* Contenedor del mensaje final oculto */
+        #mensajeSecreto {
+            display: none;
+            margin-top: 30px;
+            animation: aparecer 0.5s ease-out forwards;
+        }
+
+        #mensajeSecreto h2 {
+            color: #4caf50;
+            font-size: 2rem;
+        }
+
+        #mensajeSecreto p {
+            font-size: 3rem;
+            margin: 10px 0 0 0;
+        }
+
+        /* Animación suave para cuando ganes el juego */
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- ESTRUCTURA (HTML) --- -->
+    <div id="pantallaPrincipal">
+        <h1>¿Me mandas foto de de tu aja? ❤️</h1>
+        
+        <div class="contenedor-botones">
+            <button class="btn" id="btnSi">SÍ</button>
+            <button class="btn" id="btnNo">NO</button>
+        </div>
+    </div>
+
+    <div id="mensajeSecreto">
+        <h2>¡Sabía que dirías que sí! 🥰</h2>
+        <p>🎉🥳✨</p>
+    </div>
+
+    <!-- --- COMPORTAMIENTO (JavaScript) --- -->
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.getElementById('btnSi');
+        const pantallaPrincipal = document.getElementById('pantallaPrincipal');
+        const mensajeSecreto = document.getElementById('mensajeSecreto');
+
+        // Función que mueve el botón NO a coordenadas aleatorias de la pantalla
+        function huir() {
+            // Calculamos el ancho y alto disponible de la ventana restando el tamaño del botón
+            // para asegurarnos de que no se salga de los bordes de la pantalla.
+            const anchoMaximo = window.innerWidth - btnNo.offsetWidth;
+            const altoMaximo = window.innerHeight - btnNo.offsetHeight;
+
+            // Generamos posiciones aleatorias matemáticas
+            const randomX = Math.floor(Math.random() * anchoMaximo);
+            const randomY = Math.floor(Math.random() * altoMaximo);
+
+            // Aplicamos las nuevas coordenadas al CSS del botón
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // Activamos la huida en computadoras (mouseover) y en celulares (touchstart)
+        btnNo.addEventListener('mouseover', huir);
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault(); // Evita que el celular intente hacer click antes de moverlo
+            huir();
+        });
+
+        // Cuando logre hacer clic en el botón SÍ
+        btnSi.addEventListener('click', function() {
+            pantallaPrincipal.style.display = 'none'; // Desaparece la pregunta
+            mensajeSecreto.style.display = 'block';   // Muestra la sorpresa
+        });
+    </script>
+</body>
+</html>
